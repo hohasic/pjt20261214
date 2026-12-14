@@ -5,6 +5,9 @@ import java.util.Scanner;
 import com.office.ex.member.MemberController;
 import com.office.ex.member.MemberDao;
 import com.office.ex.member.MemberService;
+import com.office.ex.memo.MemoController;
+import com.office.ex.memo.MemoDao;
+import com.office.ex.memo.MemoService;
 
 public class MainClass {
 
@@ -24,8 +27,16 @@ public class MainClass {
 						new MemberService(memberDao),
 						currentSignInedID);
 		
+		// Set Dumy Data
 		DumyData dumyData = new DumyData();
 		dumyData.injectDumyData(memberDao);
+		
+		MemoController memoController = 
+				new MemoController(
+						scanner, 
+						new MemoService(new MemoDao()), 
+						currentSignInedID);
+		
 		
 		while (systemFlag) {
 			
@@ -48,7 +59,7 @@ public class MainClass {
 
 			case 2:			// memo service
 				
-				
+				memoController.execute();
 				
 				break;
 				

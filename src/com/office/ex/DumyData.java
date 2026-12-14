@@ -1,6 +1,7 @@
 package com.office.ex;
 
 import com.office.ex.member.MemberDao;
+import com.office.ex.member.MemberDto;
 
 public class DumyData {
 
@@ -11,7 +12,12 @@ public class DumyData {
 	
 	public void injectDumyData(MemberDao memberDao) {
 		
-		memberDao.insertNewMember(null);
+		for (int i = 0; i < memIds.length; i++) {
+			memberDao.insertNewMember(new MemberDto(memIds[i], memPws[i], memMails[i], memPhones[i]));
+			
+		}
+		
+		
 		
 	}
 	

@@ -2,14 +2,21 @@ package com.office.ex.member;
 
 import java.util.Scanner;
 
+import com.office.ex.CurrentSignInedID;
+
 public class MemberController {
 
 	private Scanner scanner;
 	private MemberService memberService;
+	private CurrentSignInedID currentSignInedID;
 	
-	public MemberController(Scanner scanner, MemberService memberService) {
+	public MemberController(
+			Scanner scanner, 
+			MemberService memberService, 
+			CurrentSignInedID currentSignInedID) {
 		this.scanner = scanner;
 		this.memberService = memberService;
+		this.currentSignInedID = currentSignInedID;
 	}
 	
 	public void execute() {
@@ -18,7 +25,14 @@ public class MemberController {
 		
 		while (memberServiceFlag) {
 			
-			System.out.println("1.signup    2.signin    3.signout    4.modify    5.delete    99.member-out");
+			if (currentSignInedID.getSignInedMemberId() == null) {
+				System.out.println("1.signup    2.signin    99.member-out");
+				
+			} else {
+				System.out.println("3.signout    4.modify    5.delete    99.member-out");
+				
+			}
+
 			int selectedMenuNum = scanner.nextInt();
 			
 			String memId;
@@ -52,11 +66,15 @@ public class MemberController {
 				System.out.println("Input member PW!!");
 				memPw = scanner.next();
 				
-				memberService.signin(new MemberDto(memId, memPw));
+				String signInedMemberId = memberService.signin(new MemberDto(memId, memPw));
+				
+				currentSignInedID.setSignInedMemberId(signInedMemberId);
 				
 				break;
 				
 			case 3:
+				
+				currentSignInedID.setSignInedMemberId(null);
 				
 				break;
 				

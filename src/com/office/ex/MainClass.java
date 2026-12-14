@@ -13,12 +13,30 @@ public class MainClass {
 		Scanner scanner = new Scanner(System.in);
 		boolean systemFlag = true;
 		
+		CurrentSignInedID currentSignInedID = 
+				new CurrentSignInedID();
+		
+		MemberDao memberDao = new MemberDao();
+		
 		MemberController memberController = 
-				new MemberController(scanner, new MemberService(new MemberDao()));
+				new MemberController(
+						scanner, 
+						new MemberService(memberDao),
+						currentSignInedID);
+		
+		DumyData dumyData = new DumyData();
+		dumyData.injectDumyData(memberDao);
 		
 		while (systemFlag) {
 			
-			System.out.println("1.Member    2.Memo    99.Shutdown");
+			if (currentSignInedID.getSignInedMemberId() == null) {
+				System.out.println("1.Member    99.Shutdown");
+				
+			} else {
+				System.out.println("1.Member    2.Memo    99.Shutdown");
+				
+			}
+			
 			int selectedMenuNum = scanner.nextInt();
 			
 			switch (selectedMenuNum) {
@@ -29,6 +47,8 @@ public class MainClass {
 				break;
 
 			case 2:			// memo service
+				
+				
 				
 				break;
 				

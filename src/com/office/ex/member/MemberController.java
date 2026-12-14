@@ -26,9 +26,6 @@ public class MemberController {
 			String memMail;
 			String memPhone;
 			
-			MemberService memberService = 
-					new MemberService(new MemberDao());
-			
 			switch (selectedMenuNum) {
 			case 1:
 				System.out.println("Input new member ID!!");
@@ -43,14 +40,19 @@ public class MemberController {
 				System.out.println("Input new member PHONE!!");
 				memPhone = scanner.next();
 				
-				MemberDto memberDto = 
-						new MemberDto(memId, memPw, memMail, memPhone);
-				
-				memberService.signup(memberDto);
+				memberService.signup(new MemberDto(memId, memPw, memMail, memPhone));
 				
 				break;
 
 			case 2:
+				
+				System.out.println("Input member ID!!");
+				memId = scanner.next();
+				
+				System.out.println("Input member PW!!");
+				memPw = scanner.next();
+				
+				memberService.signin(new MemberDto(memId, memPw));
 				
 				break;
 				

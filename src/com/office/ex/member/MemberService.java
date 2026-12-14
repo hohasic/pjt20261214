@@ -22,4 +22,30 @@ public class MemberService {
 		
 	}
 
+	public void signin(MemberDto memberDto) {
+		
+		MemberDto selectedMemberDto =
+				memberDao.selectMemberByMemId(memberDto.getMemId());
+		
+		if (selectedMemberDto != null) {
+			if (selectedMemberDto.getMemPw().equals(memberDto.getMemPw())) {
+				System.out.println("MEMBER SIGNIN SUCCESS!!");
+				
+			} else {
+				System.out.println("MEMBER SIGNIN FAIL!!");
+			}
+			
+		} else {
+			System.out.println("MEMBER SIGNIN FAIL!!");
+			
+		}
+		
+		
+	}
+
 }
+
+
+
+
+

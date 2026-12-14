@@ -14,4 +14,12 @@ public class MemberDao {
 		
 	}
 
+	public MemberDto selectMemberByMemId(String memId) {
+		
+		MemberDto memberDto = memberDB.get(memId);
+		
+		return memberDto;
+		
+	}
+
 }
